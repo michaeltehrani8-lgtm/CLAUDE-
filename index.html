@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Real2Meal</title>
-<meta name="claude:search" content="Online seafood store for Real2Meal. Shoppers pick wild-caught fish and shrimp, choose a portion, add to a cart and continue to the Shopify checkout, once or as a monthly subscription. Black cinematic screens with live 3D swimming fish, glitch effects that react to scrolling and a pale shop grid with product photos. A fish market ecommerce landing page.">
+<meta name="claude:search" content="Online seafood store for Real2Meal. Shoppers pick wild-caught fish and shrimp, choose a portion, add to a cart and continue to the Shopify checkout, once or as a monthly subscription. Full-screen ocean pictures of each fish that ripple, drift and glitch with the scroll, ready-made and build-your-own bundles and a pale shop grid with product photos. A fish market ecommerce landing page.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=JetBrains+Mono:wght@400&family=Marcellus&display=swap">
 <style>
 :root{--k:#060807;--bone:#ecebe4;--dim:#8d9490;--line:#29302d;--teal:#7fd0c4;--red:#c4461a;--g:max(6vw,20px)}
@@ -11,11 +11,11 @@ html{background:var(--k);scroll-padding-top:80px}
 body{margin:0;color:var(--bone);color-scheme:dark;font:17px/1.5 Archivo,Helvetica,Arial,sans-serif;overflow-x:clip}
 h1,h2,p,ol,dl,dd{margin:0}a{color:inherit}
 a:focus-visible,button:focus-visible,.reel:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
-#gl{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block;opacity:0;transition:opacity .6s}#sea{position:fixed;inset:0;z-index:-2;background:#04111d url(img/ocean-mahi.jpg) 56% 45%/cover}
 .mono{font:14px/1.6 "JetBrains Mono",Menlo,monospace}
 .brand{font-family:Marcellus,Georgia,serif;letter-spacing:.14em;text-decoration:none}
 
-header{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:12px var(--g);background:var(--k);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:12px var(--g);background:#060807e0;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 header.off{transform:translateY(-100%)}
 header .brand{font-size:26px;line-height:44px}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-width:44px;min-height:44px}
@@ -72,10 +72,18 @@ footer small{font-size:14px;color:#aab0ac}
 .tools{display:flex;gap:14px;align-items:center}#bag{font-weight:500;padding:0 8px}
 #grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 14px;padding-inline:var(--g)}
 article{display:flex;flex-direction:column}.pic{position:relative;overflow:hidden;background:#fff}.pic img,figure img{display:block;width:100%;height:auto}.pic img{aspect-ratio:1;object-fit:cover}
-article canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#060807;opacity:0}
-@media(hover:hover){.pic:hover canvas{opacity:1;animation:tear .5s steps(1)}}
-article:first-child .pic{display:grid;grid-template-columns:3fr 2fr;background:#060807}article:first-child canvas{position:static;opacity:1;animation:none!important;order:-1}article:first-child .pic img{height:100%}
-@media(max-width:560px){article:first-child .pic{grid-template-columns:1fr}article:first-child canvas{height:auto}}
+.pic .sea{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;aspect-ratio:auto;opacity:0}
+@media(hover:hover){.pic:hover .sea{opacity:1;animation:tear .5s steps(1)}}
+article:first-child .pic{display:grid;grid-template-columns:3fr 2fr}article:first-child .sea{position:static;opacity:1;animation:none!important;order:-1;aspect-ratio:3/2;object-position:62% 50%}article:first-child .pack{height:100%}
+@media(max-width:560px){article:first-child .pic{grid-template-columns:1fr}}
+#sets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 14px;padding-inline:var(--g)}#sets section{display:flex;flex-direction:column}
+.trio{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:4px;aspect-ratio:3/2;background:#fff}.trio img{width:100%;height:100%;object-fit:cover}.trio img:first-child{grid-row:1/3}
+#shop h3{margin:16px 0 4px;font-size:25px;line-height:1.15;letter-spacing:-.015em;font-weight:600}#sets p{color:#454c48}#sets ul{list-style:none;margin:12px 0 18px;padding:0}#sets li{all:unset;display:block;padding:7px 0;border-top:1px solid #c6c8c0}
+#build{margin:56px var(--g) 0;border-top:1px solid #0b0e0d}#rows>div{display:grid;grid-template-columns:64px 1fr 210px auto;gap:16px;align-items:center;padding:9px 0;border-top:1px solid #c6c8c0}#rows img{width:64px;height:64px;object-fit:cover}#rows b{font-weight:600}
+.q{display:flex;align-items:center}.q span{min-width:26px;text-align:center;font-variant-numeric:tabular-nums}.q button:disabled{color:#a3a89f}select{width:100%}#cart select{width:auto}
+.btn{white-space:nowrap}.packs{margin-top:-6px!important}
+#dock{position:fixed;z-index:12;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:22px;align-items:center;white-space:nowrap;box-shadow:0 8px 30px #0007;font-variant-numeric:tabular-nums}#dock[hidden]{display:none}#dock b{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:820px){#sets{grid-template-columns:minmax(0,1fr)}}@media(max-width:620px){#rows>div{grid-template-columns:64px 1fr auto;gap:4px 12px}#rows img{grid-row:1/3}#rows b{grid-column:2/4}}
 #shop .cuts .out{text-decoration:line-through;color:#6b716d}#shop .cuts .out[aria-pressed=true]{color:#c5c9c3}.btn:disabled{background:#767c78;cursor:default}
 #hint{font-size:14px;color:#454c48;margin-bottom:14px}#pay{text-align:center}#pay[hidden]{display:none}#help a{color:inherit}
 article:first-child{grid-column:1/-1}
@@ -105,9 +113,9 @@ details p{padding:0 0 26px;max-width:62ch;color:#b9bfbb}
 select{font:16px Archivo,Arial,sans-serif;min-height:44px;padding:0 10px;background:#fff;color:#0b0e0d;border:1px solid #a9ada6;color-scheme:light}
 #sum{display:flex;justify-content:space-between;font-size:25px;padding:8px 0 16px}#said{min-height:24px;padding-top:10px;color:#454c48}
 </style></head><body>
-<canvas id="gl" aria-hidden="true"></canvas>
+<div id="sea" aria-hidden="true"></div><canvas id="gl" aria-hidden="true"></canvas>
 <header id="bar"><a class="brand" href="#top">REAL2MEAL</a><div class="tools"><button id="bag" aria-haspopup="dialog">Cart <span id="n">0</span></button><button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button></div></header>
-<nav id="nav"><a href="#shop">Shop the catch</a><a href="#story">Dock to door</a><a href="#plate">On the plate</a><a href="#help">Delivery and storage</a><a href="#contact">Contact</a></nav>
+<nav id="nav"><a href="#shop">Shop the catch</a><a href="#boxes">Bundle a box</a><a href="#story">Dock to door</a><a href="#plate">On the plate</a><a href="#help">Delivery and storage</a><a href="#contact">Contact</a></nav>
 <main>
 <section class="shot" id="top"><div class="stick"><h1>Wild fish, straight from the dock to your door</h1><a class="btn" href="#shop">Shop the catch</a></div></section>
 <section class="shot" id="scan"><div class="stick right"><p class="mono">Mahi-mahi, wild caught<br>Ecuador</p></div></section>
@@ -116,6 +124,8 @@ select{font:16px Archivo,Arial,sans-serif;min-height:44px;padding:0 10px;backgro
 <section class="shot" id="flight"><div class="stick right"><span class="brand">REAL2MEAL</span><p class="big"><span id="count">100</span>% wild caught</p></div></section>
 <section id="shop"><div class="top"><h2>Today’s catch</h2></div><div id="grid"></div>
 <p class="note" id="deal">Subscribe monthly and save 15%. Buy two or more of the same pack and the multi-pack discount comes off at checkout.</p>
+<div class="top second" id="boxes"><h2>Bundle a box</h2></div><div id="sets"></div>
+<div id="build"><h3>Build your own</h3><div id="rows"></div><div class="buy"><b id="boxsum"></b><button class="btn" id="boxadd">Add box to cart</button></div></div>
 <div class="top second" id="plate"><h2>On the plate</h2><div><button id="prev" aria-label="Previous image">←</button><button id="next" aria-label="Next image">→</button></div></div>
 <div class="reel" id="reel" tabindex="0" role="region" aria-label="Cooked dishes"></div></section>
 <section class="shot" id="school"><div class="stick"><h2>Caught wild, in open water</h2></div></section>
@@ -126,9 +136,9 @@ select{font:16px Archivo,Arial,sans-serif;min-height:44px;padding:0 10px;backgro
 <details><summary>What if something is wrong?</summary><p>If it doesn’t arrive right, we make it right. <a href="https://www.real2meal.com/pages/contact">Contact us</a> and tell us what happened.</p></details></div></section>
 </main>
 <footer id="contact"><div class="links mono"><a href="#shop">Shop the catch</a><a href="#help">Delivery and storage</a><a href="https://www.real2meal.com/pages/contact">Contact us</a><a href="https://www.real2meal.com/policies/privacy-policy">Privacy policy</a></div><span class="brand">REAL2MEAL</span><small>© 2026 Real2Meal</small></footer>
+<button class="btn" id="dock" hidden><span></span><b>View cart</b></button>
 <dialog id="cart" aria-labelledby="ct"><div><h2 id="ct">Your cart</h2><button id="shut" aria-label="Close cart">✕</button></div><div id="items"></div><label for="freq">Deliver<select id="freq"><option value="once">Just once</option><option value="month">Every month, save 15%</option></select></label><div id="sum"><span>Subtotal</span><span id="total"></span></div><p id="hint">Shipping, taxes and multi-pack discounts are worked out at checkout.</p><a class="btn" id="pay" href="https://www.real2meal.com/cart">Check out</a><p id="said" role="status"></p></dialog>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>{
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t;
@@ -149,27 +159,41 @@ const goods=[
  {id:'wahoo',name:'Wahoo',text:'Firm steaks with large flakes. Milder than mackerel, great grilled.',cuts:[['8 oz',52568042045735,1299,1,'wahoo-8'],['16 oz',52568042078503,2299,0,'wahoo-16'],['32 oz family',52568042111271,3799,0,'wahoo-32']]},
  {id:'corvina',name:'Corvina',text:'Mild, delicately sweet and the classic choice for ceviche.',cuts:[['10 oz',52546509635879,1599,1,'corvina-10'],['24 oz family',52546509668647,3799,1,'corvina-24']]},
  {id:'shrimp',name:'Wild white shrimp',text:'Large, 16/20 count. Peeled and deveined, tail on.',cuts:[['1 lb',52545236238631,2999,1,'shrimp-16']]}];
-const usd=c=>'$'+(c/100).toFixed(2),pick={},find=k=>{for(const g of goods)for(const cut of g.cuts)if(String(cut[1])===String(k))return{g,cut}};
-const card=g=>{const j=pick[g.id]??=Math.max(0,g.cuts.findIndex(c=>c[3])),c=g.cuts[j],a=$(`[data-id=${g.id}]`);a.querySelector('img').src=`img/${c[4]}.jpg`;a.querySelector('img').alt=`${g.name}, ${c[0]}`;a.querySelector('.buy b').textContent=usd(c[2]);const b=a.querySelector('[data-add]');b.disabled=!c[3];b.textContent=c[3]?'Add to cart':'Sold out';
- a.querySelectorAll('.cuts button').forEach((o,i)=>{o.setAttribute('aria-pressed',i===j);o.classList.toggle('out',!g.cuts[i][3])})};
-$('#grid').innerHTML=goods.map((g,i)=>`<article data-id="${g.id}"><div class="pic"><img width="760" height="760" alt=""><canvas width="${i?640:1120}" height="${i?640:760}" aria-hidden="true"></canvas></div><h3>${g.name}</h3><p>${g.text}</p><div class="cuts" role="group" aria-label="${g.name} portion">${g.cuts.map((c,j)=>`<button data-j="${j}">${c[0]}</button>`).join('')}</div><div class="buy"><b></b><button class="btn" data-add aria-describedby="deal"></button></div></article>`).join('');goods.forEach(card);
+const usd=c=>'$'+(c/100).toFixed(2),pick={},packs={},find=k=>{for(const g of goods)for(const cut of g.cuts)if(String(cut[1])===String(k))return{g,cut}};
+const card=g=>{const j=pick[g.id]??=Math.max(0,g.cuts.findIndex(c=>c[3])),c=g.cuts[j],a=$(`[data-id=${g.id}]`);a.querySelector('.pack').src=`img/${c[4]}.jpg`;a.querySelector('.pack').alt=`${g.name}, ${c[0]}`;const n=packs[g.id]??=1;a.querySelector('.buy b').textContent=usd(c[2]*n);a.querySelectorAll('.packs button').forEach(o=>o.setAttribute('aria-pressed',+o.dataset.n===n));const b=a.querySelector('[data-add]');b.disabled=!c[3];b.textContent=c[3]?'Add to cart':'Sold out';
+ a.querySelectorAll('[data-j]').forEach((o,i)=>{o.setAttribute('aria-pressed',i===j);o.classList.toggle('out',!g.cuts[i][3])})};
+$('#grid').innerHTML=goods.map((g,i)=>`<article data-id="${g.id}"><div class="pic"><img class="pack" width="760" height="760" alt=""><img class="sea" src="img/ocean-${g.id}.jpg" width="1600" height="900" loading="lazy" alt="${g.name} in the ocean"></div><h3>${g.name}</h3><p>${g.text}</p><div class="cuts" role="group" aria-label="${g.name} portion">${g.cuts.map((c,j)=>`<button data-j="${j}">${c[0]}</button>`).join('')}</div><div class="cuts packs" role="group" aria-label="${g.name} how many packs">${[1,2,3].map(n=>`<button data-n="${n}">${n} pack${n>1?'s':''}</button>`).join('')}</div><div class="buy"><b></b><button class="btn" data-add aria-describedby="deal"></button></div></article>`).join('');goods.forEach(card);
 let cart={},freq='once';try{const o=JSON.parse(localStorage.getItem('r2m-cart')||'{}');for(const k in o.cart||{}){const n=Math.min(99,o.cart[k]|0);if(find(k)&&n>0)cart[k]=n}if(o.freq==='month')freq='month'}catch{}
 $('#freq').value=freq;
 const each=c=>freq==='month'?Math.round(c[2]*(1-OFF)):c[2];
 // one-time: a Shopify cart link, straight to checkout. Monthly: start a clean cart, add each item with its plan, then show the cart.
 function link(ks){if(!ks.length)return STORE+'/cart';if(freq==='once')return STORE+'/cart/'+ks.map(k=>k+':'+cart[k]).join(',');
  return STORE+'/cart/clear?return_to='+encodeURIComponent('/cart/add?'+ks.map((k,i)=>`items[${i}][id]=${k}&items[${i}][quantity]=${cart[k]}&items[${i}][selling_plan]=${PLAN}`).join('&')+'&return_to=/cart')}
-function show(){const all=Object.keys(cart),ks=all.filter(k=>find(k).cut[3]);$('#n').textContent=all.reduce((a,k)=>a+cart[k],0);$('#total').textContent=usd(ks.reduce((a,k)=>a+cart[k]*each(find(k).cut),0));
+function show(){const all=Object.keys(cart),ks=all.filter(k=>find(k).cut[3]);const count=all.reduce((a,k)=>a+cart[k],0);$('#n').textContent=count;$('#dock').hidden=!count;$('#total').textContent=usd(ks.reduce((a,k)=>a+cart[k]*each(find(k).cut),0));
  const pay=$('#pay');pay.hidden=!ks.length;pay.href=link(ks);pay.textContent=freq==='month'?'Continue to subscribe':'Check out';
- $('#items').innerHTML=all.map(k=>{const{g,cut}=find(k);return`<div><b>${g.name}</b><span>${cut[3]?usd(each(cut)*cart[k]):'Sold out'}</span><span>${cut[0]}</span><span class="q"><button data-k="${k}" data-d="-1" aria-label="One less ${g.name}, ${cut[0]}">−</button><span>${cart[k]}</span><button data-k="${k}" data-d="1" aria-label="One more ${g.name}, ${cut[0]}">+</button></span></div>`}).join('')||'<p>Nothing here yet. Pick a fish and a portion to start.</p>';
+ $('#items').innerHTML=all.map(k=>{const{g,cut}=find(k);return`<div><b>${g.name}</b><span>${cut[3]?usd(each(cut)*cart[k]):'Sold out'}</span><span>${cut[0]}</span><span class="q"><button data-k="${k}" data-d="-1" aria-label="One less ${g.name}, ${cut[0]}">−</button><span>${cart[k]}</span><button data-k="${k}" data-d="1" aria-label="One more ${g.name}, ${cut[0]}">+</button></span></div>`}).join('')||'<p>Nothing here yet. Pick a fish and a portion to start.</p>';$('#dock span').textContent=count+(count===1?' pack, ':' packs, ')+$('#total').textContent;
  try{localStorage.setItem('r2m-cart',JSON.stringify({cart,freq}))}catch{}}
 const change=(k,d)=>{cart[k]=Math.min(99,(cart[k]||0)+d);if(cart[k]<1)delete cart[k];show()};
+const put=(list,name)=>{for(const[k,n]of list)change(k,n);$('#said').textContent=name+' added.';$('#cart').showModal()};
 $('#grid').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=goods.find(g=>g.id===b.closest('article').dataset.id);
- if(b.dataset.j){pick[g.id]=+b.dataset.j;card(g)}else{change(g.cuts[pick[g.id]][1],1);$('#said').textContent=g.name+' added.';$('#cart').showModal()}};
+ if(b.dataset.j){pick[g.id]=+b.dataset.j;card(g)}else if(b.dataset.n){packs[g.id]=+b.dataset.n;card(g)}else put([[g.cuts[pick[g.id]][1],packs[g.id]]],g.name)};
 $('#items').onclick=e=>{const b=e.target.closest('button');if(b){const{k,d}=b.dataset;$('#said').textContent='';change(k,+d);($(`#items [data-k="${k}"][data-d="${d}"]`)||$('#shut')).focus()}};
-$('#bag').onclick=()=>{toggle(false);$('#said').textContent='';$('#cart').showModal()};$('#shut').onclick=()=>$('#cart').close();$('#cart').onclick=e=>e.target.id==='cart'&&e.offsetX<0&&$('#cart').close();
+$('#dock').onclick=$('#bag').onclick=()=>{toggle(false);$('#said').textContent='';$('#cart').showModal()};$('#shut').onclick=()=>$('#cart').close();$('#cart').onclick=e=>e.target.id==='cart'&&e.offsetX<0&&$('#cart').close();
 $('#freq').onchange=e=>{freq=e.target.value;show()};show();
-fetch(STORE+'/products.json?limit=250').then(r=>r.ok?r.json():null).then(d=>{if(!d)return;const live={};for(const p of d.products)for(const v of p.variants)live[v.id]=v;for(const g of goods){for(const c of g.cuts){const v=live[c[1]],n=v&&Math.round(v.price*100);if(v&&n>0)c[2]=n;c[3]=v&&v.available?1:0}card(g)}show()}).catch(()=>{});
+/* ---------- bundles: [product, portion number] ---------- */
+const sets=[{name:'First box',text:'Three easy ones to start with.',has:[['mahi',0],['tuna',0],['shrimp',0]]},{name:'Grill box',text:'Steaks that love high heat.',has:[['sword',0],['wahoo',0],['tuna',1]]},{name:'Ceviche night',text:'Bright, mild fish and sweet shrimp.',has:[['corvina',0],['shrimp',0],['snapper',0]]}];
+const by=id=>goods.find(g=>g.id===id);
+let box={};try{const o=JSON.parse(localStorage.getItem('r2m-box')||'{}');for(const g of goods){const b=o[g.id];if(b&&g.cuts[b.j])box[g.id]={j:b.j|0,n:clamp(b.n|0,0,9)}}}catch{}
+function bundles(){
+ $('#sets').innerHTML=sets.map((s,i)=>{const h=s.has.map(([id,j])=>({g:by(id),c:by(id).cuts[j]})),ok=h.every(o=>o.c[3]);return`<section><div class="trio">${h.map(o=>`<img src="img/${o.c[4]}.jpg" width="760" height="760" loading="lazy" alt="">`).join('')}</div><h3>${s.name}</h3><p>${s.text}</p><ul>${h.map(o=>`<li>${o.g.name}, ${o.c[0]}</li>`).join('')}</ul><div class="buy"><b>${usd(h.reduce((a,o)=>a+o.c[2],0))}</b><button class="btn" data-i="${i}" ${ok?'':'disabled'}>${ok?'Add box':'Sold out'}</button></div></section>`}).join('');
+ $('#rows').innerHTML=goods.map(g=>{const b=box[g.id]??={j:Math.max(0,g.cuts.findIndex(c=>c[3])),n:0},c=g.cuts[b.j];if(!c[3])b.n=0;return`<div data-id="${g.id}"><img src="img/${c[4]}.jpg" width="760" height="760" loading="lazy" alt=""><b>${g.name}</b><select id="box-${g.id}" aria-label="${g.name} portion">${g.cuts.map((c,j)=>`<option value="${j}" ${j===b.j?'selected':''} ${c[3]?'':'disabled'}>${c[0]}, ${c[3]?usd(c[2]):'sold out'}</option>`).join('')}</select><span class="q"><button data-d="-1" aria-label="One less ${g.name}" ${b.n?'':'disabled'}>−</button><span>${b.n}</span><button data-d="1" aria-label="One more ${g.name}" ${c[3]&&b.n<9?'':'disabled'}>+</button></span></div>`}).join('');
+ const n=goods.reduce((a,g)=>a+box[g.id].n,0);$('#boxsum').textContent=n?usd(goods.reduce((a,g)=>a+box[g.id].n*g.cuts[box[g.id].j][2],0)):'$0.00';$('#boxadd').disabled=!n;$('#boxadd').textContent=n?`Add ${n} pack${n>1?'s':''} to cart`:'Pick your fish';
+ try{localStorage.setItem('r2m-box',JSON.stringify(box))}catch{}}
+$('#sets').onclick=e=>{const b=e.target.closest('button');if(b){const s=sets[b.dataset.i];put(s.has.map(([id,j])=>[by(id).cuts[j][1],1]),s.name)}};
+$('#rows').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.closest('[data-id]').dataset.id,d=b.dataset.d;box[id].n=clamp(box[id].n+ +d,0,9);bundles();const o=$(`#rows [data-id="${id}"] [data-d="${d}"]`);(o.disabled?$(`#rows [data-id="${id}"] [data-d="${-d}"]`):o).focus()};
+$('#rows').onchange=e=>{const id=e.target.closest('[data-id]').dataset.id;box[id].j=+e.target.value;bundles();$('#box-'+id).focus()};
+$('#boxadd').onclick=()=>{put(goods.filter(g=>box[g.id].n).map(g=>[g.cuts[box[g.id].j][1],box[g.id].n]),'Your box');box={};bundles()};bundles();
+fetch(STORE+'/products.json?limit=250').then(r=>r.ok?r.json():null).then(d=>{if(!d)return;const live={};for(const p of d.products)for(const v of p.variants)live[v.id]=v;for(const g of goods){for(const c of g.cuts){const v=live[c[1]],n=v&&Math.round(v.price*100);if(v&&n>0)c[2]=n;c[3]=v&&v.available?1:0}card(g)}show();bundles()}).catch(()=>{});
 
 const toggle=on=>{nav.classList.toggle('on',on);menu.setAttribute('aria-expanded',on);document.body.style.overflow=on?'hidden':''};
 menu.onclick=()=>toggle(!nav.classList.contains('on'));
@@ -192,143 +216,65 @@ function onScroll(){
 }
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
 
-/* ---------- 3D ---------- */
-function start(){
-const T=THREE,cv=$('#gl'),R=new T.WebGLRenderer({canvas:cv,antialias:false,powerPreference:'high-performance'}),V=(x,y,z)=>new T.Vector3(x,y,z);
-const S=new T.Scene();S.fog=new T.FogExp2(0x030605,.045);
-const cam=new T.PerspectiveCamera(32,1,.1,120);
-
-// studio: soft strips the hull reflects
-const st=new T.Scene();st.background=new T.Color(0x020303);
-for(const[x,y,z,w,h,i]of[[0,9,2,16,2.4,7],[-3,3,-10,14,1,5],[2,1,12,12,1.2,1.3],[11,3,5,2,5,3]]){const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(i,i,i*1.04),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);st.add(m)}
-const pm=new T.PMREMGenerator(R);const env=pm.fromScene(st,.02).texture;
-
-const G=new T.Group();S.add(G);
-// fish: a lofted body, painted per species, that swims in the vertex shader
-const hash=(i,j)=>{const s=Math.sin(i*127.1+j*311.7)*43758.5453;return s-Math.floor(s)},ns=(a,b)=>{const i=Math.floor(a),j=Math.floor(b);let u=a-i,v=b-j;u=u*u*(3-2*u);v=v*v*(3-2*v);return mix(mix(hash(i,j),hash(i+1,j),u),mix(hash(i,j+1),hash(i+1,j+1),u),v)};
-const ss=(a,b,v)=>{v=clamp((v-a)/(b-a));return v*v*(3-2*v)},tm={value:0},amp={value:.42};
-const swim=m=>{m.onBeforeCompile=s=>{s.uniforms.tm=tm;s.uniforms.amp=amp;s.vertexShader='uniform float tm,amp;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nfloat back=clamp((3.-position.x)/6.,0.,1.3);transformed.z+=sin(position.x*1.05+tm*3.4+modelMatrix[3][0]*1.7+modelMatrix[3][2])*amp*back*back;')};return m};
-const tex=(w,h,fn)=>{const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;return t};
-const scales=tex(64,64,(x)=>{x.fillStyle='#777';x.fillRect(0,0,64,64);for(const[a,b]of[[64,0],[64,64],[32,32],[0,0],[0,64],[32,-32],[32,96]]){const g=x.createRadialGradient(a,b,4,a,b,34);g.addColorStop(0,'#bbb');g.addColorStop(.85,'#888');g.addColorStop(1,'#333');x.fillStyle=g;x.beginPath();x.arc(a,b,34,0,7);x.fill()}});scales.repeat.set(70,34);
-const rays=tex(64,8,(x)=>{const g=x.createLinearGradient(0,0,64,0);g.addColorStop(0,'#fff');g.addColorStop(.5,'#8d8d8d');g.addColorStop(1,'#fff');x.fillStyle=g;x.fillRect(0,0,64,8)});rays.repeat.set(9,1);
-const curve=(k,u)=>{let i=0;while(i<k.length-2&&u>k[i+1][0])i++;const p=k[Math.max(0,i-1)],a=k[i],b=k[i+1],n=k[Math.min(k.length-1,i+2)],h=b[0]-a[0],t=clamp((u-a[0])/h),ma=i?(b[1]-p[1])/(b[0]-p[0]):(b[1]-a[1])/h,mb=(n[1]-a[1])/(n[0]-a[0]);return Math.max(.002,(2*t**3-3*t*t+1)*a[1]+(t**3-2*t*t+t)*h*ma+(3*t*t-2*t**3)*b[1]+(t**3-t*t)*h*mb)};
-const hex=h=>[h>>16,h>>8&255,h&255],blend=(a,b,t)=>a.map((v,i)=>mix(v,b[i],t));
-const lean=[[0,.004],[.04,.04],[.14,.09],[.32,.135],[.45,.138],[.7,.085],[.9,.024],[1,.014]],k=(a,m)=>a.map(p=>[p[0],p[1]*m]);
-const kinds={
- mahi:{up:[[0,.012],[.02,.075],[.07,.13],[.16,.15],[.35,.13],[.65,.075],[.92,.022],[1,.018]],dn:[[0,.02],[.04,.06],[.15,.095],[.35,.105],[.65,.065],[.92,.022],[1,.018]],w:.5,eye:[.085,.012,.019],col:[0x0b5f77,0x2f9e6c,0xe6c53a],
-  spot:(u,h,c)=>{const n=ns(u*70,h*13+40);return n>.76&&h<.7?blend(c,[24,74,150],.75):c},
-  fins:[[0x175f9a,[.09,.13],[.13,.235],[.3,.215],[.6,.135],[.9,.045],[.93,.02]],[0xc9a92f,[.52,-.08],[.56,-.13],[.75,-.075],[.93,-.02]]],tail:[0xd9b52e,.2,.21,.06],pec:[.2,-.02,.13,0xd9c04a]},
- tuna:{up:lean,dn:k(lean,.98),w:.72,eye:[.075,.012,.016],col:[0x10203c,0x8fa3ad,0xe2e6e4],spot:(u,h,c)=>blend(c,[214,170,40],.55*Math.exp(-(((h-.33)/.09)**2))*ss(.1,.3,u)),
-  fins:[[0x4a4e3a,[.27,.13],[.31,.215],[.37,.16],[.47,.13]],[0xe8b71c,[.5,.125],[.6,.25],[.66,.33],[.62,.2],[.6,.1]],[0xe8b71c,[.55,-.115],[.64,-.24],[.7,-.32],[.66,-.19],[.65,-.09]]],lets:0xf0c42a,tail:[0x5b5a3c,.13,.24,.02],pec:[.23,0,.24,0x2c3340]},
- snapper:{up:[[0,.01],[.06,.07],[.17,.155],[.32,.19],[.5,.165],[.75,.085],[.92,.044],[1,.045]],dn:[[0,.014],[.08,.065],[.25,.125],[.45,.13],[.7,.08],[.92,.042],[1,.043]],w:.44,eye:[.125,.055,.022],col:[0xa81d1c,0xdd5a4a,0xf4c3b4],spot:(u,h,c)=>c,
-  fins:[[0xc6392c,[.24,.165],[.29,.265],[.4,.265],[.55,.215],[.7,.2],[.8,.15],[.84,.055]],[0xc6392c,[.62,-.1],[.67,-.185],[.76,-.16],[.82,-.055]],[0xd0503f,[.27,-.11],[.36,-.235],[.42,-.12]]],tail:[0xbd2f26,.17,.17,.1],pec:[.28,-.02,.2,0xe58070]},
- sword:{up:k(lean,.92),dn:k(lean,.88),w:.72,eye:[.06,.006,.021],col:[0x1b2433,0x5d6a78,0xc9ccd0],spot:(u,h,c)=>c,bill:.42,
-  fins:[[0x263041,[.16,.09],[.25,.24],[.31,.31],[.31,.19],[.36,.12]],[0x263041,[.62,-.09],[.7,-.17],[.7,-.075]]],tail:[0x263041,.15,.27,.02],pec:[.2,-.05,.2,0x2b3546]},
- wahoo:{up:[[0,.003],[.1,.04],[.25,.075],[.45,.085],[.7,.06],[.92,.02],[1,.013]],dn:[[0,.004],[.1,.036],[.25,.07],[.45,.08],[.7,.055],[.92,.02],[1,.013]],w:.7,eye:[.115,.012,.012],col:[0x123d63,0x7fa0b2,0xdfe6e8],spot:(u,h,c)=>{const b=ss(.15,.5,Math.sin(u*125+Math.sin(h*5)*.8));return u>.2?blend(c,[22,62,110],b*.72*ss(-.75,-.2,h)):c},
-  fins:[[0x1c4468,[.2,.065],[.22,.125],[.4,.122],[.55,.115],[.57,.075]],[0x24506f,[.6,.07],[.66,.135],[.69,.06]],[0x24506f,[.62,-.065],[.68,-.125],[.71,-.055]]],lets:0x24506f,tail:[0x1c3d59,.11,.15,.03],pec:[.23,0,.1,0x3a617d]},
- corvina:{up:[[0,.01],[.07,.06],[.2,.115],[.35,.13],[.55,.1],[.8,.045],[1,.034]],dn:[[0,.012],[.1,.06],[.3,.1],[.5,.09],[.8,.042],[1,.033]],w:.56,eye:[.1,.035,.016],col:[0x5b6a70,0xb4bdbd,0xeeeeea],spot:(u,h,c)=>blend(c,[80,96,104],.35*ss(.3,.9,Math.sin(u*90-h*5))*ss(0,.5,h)),
-  fins:[[0x7c8582,[.25,.115],[.3,.21],[.36,.17],[.43,.11]],[0x7c8582,[.45,.11],[.5,.165],[.68,.125],[.83,.075],[.86,.035]],[0xc2a45a,[.6,-.07],[.65,-.14],[.71,-.05]],[0xc2a45a,[.25,-.09],[.33,-.17],[.37,-.09]]],tail:[0x868b80,.13,.1,.12],pec:[.25,-.02,.15,0xb7a873]}};
-const mat=o=>swim(new T.MeshStandardMaterial(Object.assign({envMap:env,envMapIntensity:.95,roughness:.36,metalness:.3},o)));
-const X=u=>3-6*u;
-function make(id){const f=kinds[id],g=new T.Group(),M=90,N=56,p=[],uv=[],ix=[];
- for(let i=0;i<=M;i++){const u=(i/M)**1.25,a=curve(f.up,u),b=curve(f.dn,u),w=(a+b)*.5*f.w*mix(1,.75,ss(.6,1,u));for(let j=0;j<=N;j++){const q=j/N*Math.PI*2,sn=Math.sin(q),cs=Math.cos(q);p.push(X(u),6*(sn>0?a*sn:b*sn),6*w*Math.sign(cs)*Math.abs(cs)**.9);uv.push(u,j/N)}}
- for(let i=0;i<M;i++)for(let j=0;j<N;j++){const a=i*(N+1)+j,b=a+N+1;ix.push(a,a+1,b,b,a+1,b+1)}
- const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(p,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setIndex(ix);geo.computeVertexNormals();
- const[A,B,C]=f.col.map(hex),skin=tex(768,384,(x,W,H)=>{const im=x.createImageData(W,H),d=im.data;for(let j=0;j<H;j++){const h=Math.sin((1-j/H)*Math.PI*2);for(let i=0;i<W;i++){const u=i/W,n=ns(u*28,h*9)-.5;let c=h>.1?blend(B,A,ss(.1,.72,h+n*.22)):blend(C,B,ss(-.65,.1,h+n*.2));c=f.spot(u,h,c);
-   const gill=.2+.035*(1-h*h)-.02*h,gu=(u-gill)*(f.w>.65?1.05:1);let s=1-.55*Math.exp(-((gu/.0035)**2))*ss(-.9,-.5,h)*(1-ss(.35,.6,h));s*=1+.16*Math.exp(-(((gu+.02)/.02)**2));
-   if(u>.22)s*=1-.22*Math.exp(-(((h-.28+.25*u)/.025)**2));if(u<.085)s*=1-.75*Math.exp(-(((h+.32+u*3)/.07)**2));s*=.93+.14*ns(u*160,h*50);const o=(j*W+i)*4;d[o]=c[0]*s;d[o+1]=c[1]*s;d[o+2]=c[2]*s;d[o+3]=255}}x.putImageData(im,0,0)});skin.encoding=T.sRGBEncoding;
- g.add(new T.Mesh(geo,mat({map:skin,bumpMap:scales,bumpScale:.012,side:T.DoubleSide})));
- const finM=c=>mat({color:new T.Color(c).convertSRGBToLinear(),map:rays,side:T.DoubleSide,roughness:.45,metalness:.1});
- const flat=(pts,m,cl)=>{const v=pts.map(([u,y])=>new T.Vector2(X(u),y*6)),sh=new T.Shape(new T.SplineCurve(v).getPoints(pts.length*10));return new T.Mesh(new T.ShapeGeometry(sh),m)};
- for(const[c,...q]of f.fins){const s=Math.sign(q[0][1]),e=q[q.length-1],mid=(q[0][0]+e[0])/2;const base=[];for(let i=0;i<=6;i++){const u=mix(e[0],q[0][0],i/6);base.push([u,s*curve(s>0?f.up:f.dn,u)*.8])}g.add(flat([...q,...base],finM(c)))}
- const[tc,tl,th,tn]=f.tail,m=finM(tc);g.add(flat([[.965,.012],[1+tl*.35,th*.5],[1+tl,th],[1+tl*.72,th*.5],[1+tn,0],[1+tl*.72,-th*.5],[1+tl,-th],[1+tl*.35,-th*.5],[.965,-.012]],m));
- if(f.lets){const lm=finM(f.lets);for(let i=0;i<7;i++){const u=.69+i*.038;for(const s of[1,-1]){const y=curve(s>0?f.up:f.dn,u)*s;g.add(flat([[u,y*.9],[u+.022,y+s*.022],[u+.024,y*.8]],lm))}}}
- const w=u=>(curve(f.up,u)+curve(f.dn,u))*.5*f.w*6;
- {const[u,y,l,c]=f.pec;for(const s of[1,-1]){const sh=new T.Shape();sh.moveTo(0,.12);sh.quadraticCurveTo(-l*3,.16,-l*6,-l*1.6);sh.quadraticCurveTo(-l*3,-l*1.7,0,-.14);const q=new T.Mesh(new T.ShapeGeometry(sh,16),new T.MeshStandardMaterial({color:new T.Color(c).convertSRGBToLinear(),map:rays,side:T.DoubleSide,roughness:.4,envMap:env}));q.position.set(X(u),y*6,s*w(u)*.97);q.rotation.y=s*.32;g.add(q)}}
- {const[u,y,r]=f.eye,R6=r*6,yy=y*6,hh=curve(f.up,u)*6,z=w(u)*Math.sqrt(Math.max(.05,1-(yy/hh)**2))**.9;for(const s of[1,-1]){const e=new T.Group();e.position.set(X(u),yy,s*(z-R6*.1));for(const[k,c,o]of[[1,id==='snapper'?0xb8331c:0x8f7630,0],[.74,0x020303,.16]]){const q=new T.Mesh(new T.SphereGeometry(R6*k,28,20),new T.MeshStandardMaterial({color:new T.Color(c).convertSRGBToLinear(),roughness:.06,metalness:.25,envMap:env}));q.scale.z=.42;q.position.z=s*R6*o;e.add(q)}g.add(e)}}
- if(f.bill){const c=new T.CylinderGeometry(.008,.13,f.bill*6,20);c.rotateZ(-Math.PI/2);const q=new T.Mesh(c,mat({color:0x2a3440}));q.scale.z=1.3;q.position.set(3+f.bill*3-.18,0,0);g.add(q)}
- return g}
-function shrimp(){const g=new T.Group(),m=o=>new T.MeshStandardMaterial(Object.assign({color:new T.Color(0xc99a86).convertSRGBToLinear(),roughness:.24,metalness:.05,envMap:env,envMapIntensity:1,side:T.DoubleSide},o));
- const C=t=>{const a=mix(1.0,4.35,t);return[Math.cos(a)*1.75*(1-.12*t),Math.sin(a)*1.55]},p=[],col=[],ix=[],M=150,N=32;
- for(let i=0;i<=M;i++){const t=i/M,[x,y]=C(t),[x2,y2]=C(t+.001);let dx=x2-x,dy=y2-y;const l=Math.hypot(dx,dy);dx/=l;dy/=l;const sg=t>.36?((t-.36)/.107)%1:0,r=.52*Math.min(1,.12+t*5)*mix(1,.26,ss(.38,1,t))*(1+.1*sg-(t>.36?.04:0));for(let j=0;j<=N;j++){const a=j/N*Math.PI*2;p.push(x-dy*r*Math.cos(a)*1.1,y+dx*r*Math.cos(a)*1.1,r*Math.sin(a)*.8);const b=t>.36?mix(1.15,.62,sg**5):1.05-.35*ss(.3,.36,t);col.push(b,b*.98,b*.96)}}
- for(let i=0;i<M;i++)for(let j=0;j<N;j++){const a=i*(N+1)+j,b=a+N+1;ix.push(a,b,a+1,b,b+1,a+1)}
- const q=new T.BufferGeometry();q.setAttribute('position',new T.Float32BufferAttribute(p,3));q.setAttribute('color',new T.Float32BufferAttribute(col,3));q.setIndex(ix);q.computeVertexNormals();g.add(new T.Mesh(q,m({vertexColors:true})));
- const tube=(pts,r,o)=>g.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(a=>V(...a))),40,r,7),m(o)));
- const[hx,hy]=C(0),pink={color:new T.Color(0xc4573f).convertSRGBToLinear()};
- for(const s of[1,-1]){tube([[hx,hy,s*.1],[hx+1,hy+.5,s*.4],[hx+2.4,hy-.3,s*.8],[hx+3.1,hy-2.1,s*.9]],.014,pink);tube([[hx,hy-.05,s*.1],[hx+.7,hy-.1,s*.3],[hx+1.5,hy-.8,s*.4]],.012,pink);
-  const e=new T.Mesh(new T.SphereGeometry(.09,20,16),m({color:0x050505,roughness:.05}));e.position.set(hx+.06,hy+.16,s*.2);g.add(e);
-  for(let i=0;i<5;i++){const[a,b]=C(.1+i*.06);tube([[a*.75,b*.72,s*.22],[a*.42+.12,b*.3+.12,s*.36],[a*.3+.3,b*.05-.1,s*.2]],.028,{})}
-  for(let i=0;i<5;i++){const[a,b]=C(.43+i*.1);tube([[a*.82,b*.82,s*.12],[a*.6,b*.6,s*.2],[a*.5+.12,b*.48-.03,s*.16]],.045,{})}}
- const h=new T.Mesh(new T.ConeGeometry(.06,.75,10),m(pink));h.position.set(hx+.25,hy+.22,0);h.rotation.z=-1.35;g.add(h);
- const[tx,ty]=C(1);for(const a of[-.5,-.22,.06,.34]){const s=new T.Shape();s.moveTo(0,0);s.quadraticCurveTo(.3,.24,.72,.12);s.quadraticCurveTo(.82,0,.7,-.1);s.quadraticCurveTo(.3,-.2,0,0);const f=new T.Mesh(new T.ShapeGeometry(s,14),m(pink));f.position.set(tx-.04,ty,a*.3);f.rotation.set(a*1.4,0,a+.05);g.add(f)}
- return g}
-const cast={};for(const id in kinds){cast[id]=make(id);G.add(cast[id])}cast.shrimp=shrimp();G.add(cast.shrimp);
-const shoal=new T.Group();S.add(shoal);for(let i=0;i<24;i++){const f=cast.tuna.clone();f.visible=true;f.position.set((hash(i,1)-.5)*34,(hash(i,2)-.5)*11,-4-hash(i,3)*24);f.scale.setScalar(.75+hash(i,4)*.35);f.rotation.y=(hash(i,5)-.5)*.3;f.userData.v=.5+hash(i,6)*.5;shoal.add(f)}
-const mg=new T.BufferGeometry(),mp=[];for(let i=0;i<500;i++)mp.push((hash(i,11)-.5)*26,(hash(i,12)-.5)*16,(hash(i,13)-.5)*22);mg.setAttribute('position',new T.Float32BufferAttribute(mp,3));
-const snow=new T.Points(mg,new T.PointsMaterial({color:0x9fd6cc,size:.035,transparent:true,opacity:.5,depthWrite:false}));S.add(snow);
-const key=new T.DirectionalLight(0xffffff,1.5);key.position.set(2,8,3);S.add(key);
-const rim=new T.DirectionalLight(0xbfe9e2,1.1);rim.position.set(-4,3,-8);S.add(rim);
-
-// signal pass: tears, colour split, scan lines, grade
-const gl2=R.capabilities.isWebGL2,RT=gl2?T.WebGLMultisampleRenderTarget:T.WebGLRenderTarget,rt=new RT(4,4,{type:gl2?T.HalfFloatType:T.UnsignedByteType,format:T.RGBAFormat});
-const U={m:{value:rt.texture},g:{value:0},mono:{value:0},e:{value:1},t:{value:0},r:{value:new T.Vector2(1,1)}};
-const quad=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({uniforms:U,depthTest:false,vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',
-fragmentShader:`uniform sampler2D m;uniform float g,mono,e,t;uniform vec2 r;varying vec2 v;
-float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
-vec3 aces(vec3 x){return clamp(x*(2.51*x+.03)/(x*(2.43*x+.59)+.14),0.,1.);}
-void main(){float k=floor(t*14.),line=floor(v.y*r.y/3.),blk=floor(v.y*18.+h(vec2(k,3.))*5.);
-float j=(h(vec2(line,k))-.5)*.035*g*g+step(1.-.32*g,h(vec2(blk,k)))*(h(vec2(blk,k+9.))-.5)*.22*g;
-vec2 u=vec2(v.x+j,v.y);float s=.0012*step(.01,g)+.013*g*(.5+h(vec2(blk,k+4.)));
-vec3 q=vec3(texture2D(m,u+vec2(s,0.)).r,texture2D(m,u).g,texture2D(m,u-vec2(s,0.)).b);
-float dash=step(.45,h(vec2(floor(v.x*r.x/7.)+floor(k*.5),line)));
-q*=mix(1.,.35+1.1*step(1.,mod(gl_FragCoord.y,3.))*(.45+dash),g*.85);
-q+=g*.05*dash*step(.6,h(vec2(line,k+2.)));
-q=mix(q,vec3(dot(q,vec3(.3,.59,.11))),mono)*e;
-q*=1.-.45*dot(v-.5,v-.5)*2.;q=pow(aces(q),vec3(.4545));q+=(h(v*r+t)-.5)*.035;gl_FragColor=vec4(q,1.);}`}));
-const Q=new T.Scene();Q.add(quad);const qc=new T.Camera();quad.frustumCulled=false;
-
-// one line per moment: camera, look-at, then the look
-const K=(p,l,o)=>({p,l,g:0,mono:0,e:1,deep:0,roll:0,who:'mahi',...o});
+/* ---------- ocean scenes: one photo at a time, moved by the scroll ---------- */
+const cv=$('#gl'),gl=cv.getContext('webgl',{antialias:false,alpha:false});
+// who, share of the photo in view, centre (0-1, from top left), then the look: glitch, black and white, brightness
+const K=(who,z,x,y,o)=>({who,z,x,y,g:0,mono:0,e:1,...o});
 const shots=[
- ['#top',0,K([5.6,1.1,9.4],[-.5,-.75,0],{e:1.05,roll:.06})],
- ['#top',.8,K([7,.7,6.4],[.4,-.6,0],{g:.25})],
- ['#scan',.25,K([6.8,-.4,3.4],[1.4,0,0],{g:1,e:1.35})],
- ['#scan',.9,K([1.2,-.9,6.4],[.2,.2,0],{g:.6,e:1.2,roll:-.1})],
- ['#flight',0,K([6.4,-.9,3.6],[.6,-.3,0],{mono:1,who:'tuna'})],
- ['#flight',1,K([4.2,.9,6],[.6,-.5,0],{mono:1,who:'tuna'})],
- ['#school',0,K([7,-3,10],[0,-2.6,-6],{deep:1,who:'shoal'})],
- ['#school',1,K([2,1,13],[0,-2.4,-6],{deep:1,who:'shoal'})],
- ['#contact',1,K([11,-.6,4.4],[0,-2.05,0],{e:.8,who:'snapper'})]];
+ ['#top',0,K('mahi',1,.5,.5)],['#top',.8,K('mahi',.84,.54,.45,{g:.2})],
+ ['#scan',.25,K('mahi',.62,.45,.46,{g:1,e:1.15})],['#scan',.9,K('mahi',.44,.3,.5,{g:.6,e:1.1})],
+ ['#flight',0,K('tuna',.6,.62,.56,{mono:1,e:1.1})],['#flight',1,K('tuna',.92,.5,.52,{mono:1,e:1.1})],
+ ['#school',0,K('school',.7,.36,.36)],['#school',1,K('school',1,.5,.5)],
+ ['#contact',1,K('snapper',.94,.5,.56,{e:.85})]];
+const tail={mahi:1,tuna:0,school:1,snapper:0};
+if(gl){
+const sh=(t,c)=>{const o=gl.createShader(t);gl.shaderSource(o,c);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.warn(gl.getShaderInfoLog(o));return o},P=gl.createProgram();
+gl.attachShader(P,sh(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}'));
+gl.attachShader(P,sh(gl.FRAGMENT_SHADER,`precision highp float;uniform sampler2D m;uniform vec4 box;uniform vec3 top,bot;uniform vec2 r;uniform float g,mono,e,t,tail,fade,live;varying vec2 v;
+float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+float n(float x){float i=floor(x),f=fract(x);return mix(h(vec2(i,1.)),h(vec2(i+1.,1.)),f*f*(3.-2.*f));}
+vec3 pic(vec2 u){
+ float back=smoothstep(.45,1.,mix(1.-u.x,u.x,tail)),dir=mix(-1.,1.,tail);
+ u.x+=live*sin(t*2.6-back*4.)*.012*back*back*dir;u.y+=live*sin(t*2.6-back*4.+.9)*.005*back;
+ u+=live*vec2(sin(u.y*24.+t*1.1),cos(u.x*19.+t*.9))*.0011;
+ vec3 c=texture2D(m,clamp(u,.001,.999)).rgb;
+ float lo=smoothstep(.26,0.,u.y)*fade,hi=smoothstep(.8,1.,u.y)*fade;
+ return mix(mix(c,bot*(1.+min(u.y,0.)*.42),lo),top*(1.-max(u.y-1.,0.)*.3),hi);}
+void main(){float k=floor(t*14.),line=floor(v.y*r.y/3.),blk=floor(v.y*18.+h(vec2(k,3.))*5.);
+ float j=(h(vec2(line,k))-.5)*.035*g*g+step(1.-.32*g,h(vec2(blk,k)))*(h(vec2(blk,k+9.))-.5)*.22*g;
+ float s=.012*g*(.5+h(vec2(blk,k+4.)))*step(.02,g);
+ vec2 u=box.xy+(v+vec2(j,0.)-.5)*box.zw,d=vec2(s*box.z,0.);
+ vec3 q=g>.02?vec3(pic(u+d).r,pic(u).g,pic(u-d).b):pic(u);
+ float a=(v.x-.55)/(1.5-v.y),ray=n(a*13.+t*.16)*n(a*27.-t*.23);q+=live*vec3(.45,.75,.85)*ray*smoothstep(.25,1.1,v.y)*.17;
+ float dash=step(.45,h(vec2(floor(v.x*r.x/7.)+floor(k*.5),line)));
+ q*=mix(1.,.4+1.1*step(1.,mod(gl_FragCoord.y,3.))*(.45+dash),g*.85);q+=g*.05*dash*step(.6,h(vec2(line,k+2.)));
+ q=mix(q,vec3(smoothstep(.05,.8,dot(q,vec3(.4,.5,.1)))),mono)*e;
+ q*=mix(.2,1.,smoothstep(-.05,.55,v.y))*mix(.55,1.,smoothstep(1.05,.8,v.y));q*=1.-.5*dot(v-.5,v-.5)*1.6;
+ q+=(h(v*r+t)-.5)*.025;gl_FragColor=vec4(q,1.);}`));
+gl.linkProgram(P);gl.useProgram(P);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const pa=gl.getAttribLocation(P,'p');gl.enableVertexAttribArray(pa);gl.vertexAttribPointer(pa,2,gl.FLOAT,false,0,0);
+const U={};for(const k of['box','top','bot','r','g','mono','e','t','tail','fade','live'])U[k]=gl.getUniformLocation(P,k);
+const pics={};
+// the page's own files can always be read; opened straight from disk they can't, so the photo stays as a plain backdrop
+const load=who=>new Promise(ok=>{if(pics[who])return ok();const im=new Image();im.onload=()=>{try{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);
+  const c=document.createElement('canvas');c.width=1;c.height=8;const x=c.getContext('2d');x.drawImage(im,0,0,1,8);const d=x.getImageData(0,0,1,8).data,at=y=>[0,1,2].map(i=>d[y*4+i]/255);pics[who]={t,a:im.width/im.height,top:at(1),bot:at(7)}}catch(e){console.warn('Scene photo:',e.message)}ok()};im.onerror=()=>ok();im.src=`img/ocean-${who}.jpg`});
+load('mahi').then(()=>{for(const w of['tuna','school','snapper'])load(w)});
 let marks=[];const cur={...shots[0][2]};
-const lerpK=(a,b,t,o={})=>{for(const k in a)o[k]=Array.isArray(a[k])?a[k].map((v,i)=>mix(v,b[k][i],t)):k==='who'?(t<.5?a:b).who:mix(a[k],b[k],t);return o};
-const sea=new T.Color(.012,.15,.16),night=new T.Color(.0012,.0018,.0017),bg=new T.Color();S.background=bg;
-function apply(s,asp,t){const d=clamp(1.3/asp,1,2.25);cam.aspect=asp;cam.position.set(...s.l).lerp(V(...s.p),d);cam.lookAt(...s.l);cam.updateProjectionMatrix();
- U.g.value=s.g;U.mono.value=s.mono;U.e.value=s.e;U.t.value=t;tm.value=t;bg.copy(night).lerp(sea,s.deep*.42);S.fog.color.copy(bg);S.fog.density=mix(.012,.05,s.deep)/d**1.4;
- for(const k in cast)cast[k].visible=k===s.who;shoal.visible=s.who==='shoal';key.intensity=mix(1.5,1.9,s.deep);
- if(shoal.visible)for(const f of shoal.children)f.position.x=((f.userData.x??=f.position.x)+t*f.userData.v+17)%34-17;
- snow.position.y=still?0:Math.sin(t*.12)*.8;snow.position.x=still?0:Math.cos(t*.09);
- G.rotation.set(s.roll,still?0:Math.sin(t*.4)*.05,still?0:Math.sin(t*.5)*.02);G.position.y=still?0:Math.sin(t*.7)*.06}
-function draw(){R.setRenderTarget(rt);R.render(S,cam);R.setRenderTarget(null);R.render(Q,qc)}
-function size(w,h,d){R.setPixelRatio(d);R.setSize(w,h,false);rt.setSize(w*d|0,h*d|0);U.r.value.set(w*d,h*d)}
-function shoot(cv2,s,t){const w=cv2.width,h=cv2.height;size(w,h,1);apply({...s,g:0},1.3,t);cam.aspect=w/h;cam.updateProjectionMatrix();draw();cv2.getContext('2d').drawImage(cv,0,0,w,h)}
-function stills(){snow.visible=false;
- const far={mahi:7.6,tuna:9.6,snapper:9.4,sword:12.4,wahoo:9,corvina:9,shrimp:10.6},mid={sword:.7,shrimp:.55,snapper:-.4,corvina:-.35,wahoo:-.3,tuna:-.35,mahi:-.4};
- all('article').forEach((a,i)=>{const id=a.dataset.id,m=mid[id];const z=far[id]*(i?1.45:1.36);shoot(a.querySelector('canvas'),K([m+z*.16,z*.09,z],[m,id==='shrimp'?-.1:.05,0],{who:id,e:1.05}),.6)});
- snow.visible=true}
-function fit(){size(innerWidth,innerHeight,Math.min(devicePixelRatio,1.5));
- marks=shots.map(([q,f,s])=>{const b=$(q).getBoundingClientRect(),y=b.top+scrollY;return[q==='#contact'?document.documentElement.scrollHeight-innerHeight:y+f*(b.height-innerHeight),s]})}
-stills();fit();let W=innerWidth;addEventListener('resize',()=>{fit();W=innerWidth});
-const ro=new ResizeObserver(()=>fit());ro.observe(document.body);
-const cover=[['#story',.23],['#shop',0],['#help',0]].map(([q,o])=>[$(q),o]),t0=performance.now();let pv=scrollY,burst=0,snap=true,pt=t0;
+function fit(){const d=Math.min(devicePixelRatio,1.75),w=innerWidth,H=innerHeight;if(cv.width!==(w*d|0)||cv.height!==(H*d|0)){cv.width=w*d;cv.height=H*d;gl.viewport(0,0,cv.width,cv.height)}
+ marks=shots.map(([q,f,s])=>{const b=$(q).getBoundingClientRect(),y=b.top+scrollY;return[q==='#contact'?document.documentElement.scrollHeight-H:y+f*(b.height-H),s]})}
+fit();addEventListener('resize',fit);const ro=new ResizeObserver(fit);ro.observe(document.body);
+const cover=[['#story',.23],['#shop',0],['#help',0]].map(([q,o])=>[$(q),o]),t0=performance.now();let pv=scrollY,burst=0,snap=true,pt=t0,seenAt=0,drawn='';
 function frame(now){requestAnimationFrame(frame);
  for(const[b,o]of cover){const r=b.getBoundingClientRect();if(r.top+o*innerHeight<=0&&r.bottom>=innerHeight){pv=scrollY;snap=true;return}}
  const t=(now-t0)/1000,y=scrollY;let i=0;while(i<marks.length-2&&y>marks[i+1][0])i++;
- const[a,sa]=marks[i],[b,sb]=marks[i+1];let f=clamp((y-a)/(b-a||1));f=f*f*(3-2*f);const want=lerpK(sa,sb,f);
- lerpK(cur,want,snap||still?1:1-Math.exp(-Math.min(.1,(now-pt)/1000)*5),cur);cur.who=want.who;pt=now;snap=false;
+ const[a,sa]=marks[i],[b,sb]=marks[i+1];let f=clamp((y-a)/(b-a||1));f=f*f*(3-2*f);const near=f<.5?sa:sb,m=sa.who===sb.who?f:f<.5?0:1,k=snap||still||cur.who!==near.who?1:1-Math.exp(-Math.min(.1,(now-pt)/1000)*5);
+ for(const q of['z','x','y','g','mono','e'])cur[q]=mix(cur[q],mix(sa[q],sb[q],m),k);cur.who=near.who;pt=now;snap=false;
+ const p=pics[cur.who];if(!p)return;seenAt||=t;
  burst=Math.max(burst*.9,clamp(Math.abs(y-pv)/innerHeight*1.2,0,.35));pv=y;
- const s={...cur};if(still)s.g=Math.min(s.g,.25);else s.g=clamp(s.g+burst*(s.mono?.3:.7)+Math.max(0,1-t/1.5)+(Math.sin(t*1.7)*Math.sin(t*4.1)>.93?.35:0));
- apply(s,innerWidth/innerHeight,still?0:t);draw()}
+ const g=still?Math.min(cur.g,.15):clamp(cur.g+burst*(cur.mono?.3:.7)+Math.max(0,1-(t-seenAt)/1.3)+(Math.sin(t*1.7)*Math.sin(t*4.1)>.93?.3:0));
+ const key=still?[cur.who,y,cv.width,cv.height].join():'';if(still&&key===drawn)return;drawn=key;
+ const A=innerWidth/innerHeight,tall=A<1.05,w=tall?Math.min(1,.8*cur.z+.06):cur.z*Math.min(1,A/p.a),h=w*p.a/A,drift=still?0:Math.sin(t*.23)*.012,half=w/2;
+ const x=clamp((tall&&cur.z>.8?{mahi:.56,tuna:.49,snapper:.45,school:.45}[cur.who]:cur.x)+drift,half,1-half),yy=h<1?clamp(1-cur.y+(still?0:Math.sin(t*.31)*.008),h/2,1-h/2):.5-.1*h+(still?0:Math.sin(t*.31)*.008);
+ gl.bindTexture(gl.TEXTURE_2D,p.t);gl.uniform4f(U.box,x,yy,w,h);gl.uniform3fv(U.top,p.top);gl.uniform3fv(U.bot,p.bot);gl.uniform2f(U.r,cv.width,cv.height);
+ gl.uniform1f(U.g,g);gl.uniform1f(U.mono,cur.mono);gl.uniform1f(U.e,cur.e);gl.uniform1f(U.t,still?1:t%600);gl.uniform1f(U.tail,tail[cur.who]);gl.uniform1f(U.fade,h>1?1:0);gl.uniform1f(U.live,still?0:1);gl.drawArrays(gl.TRIANGLES,0,3);cv.style.opacity=1}
 requestAnimationFrame(frame)}
-const boot=()=>{try{start()}catch(e){console.warn('3D unavailable:',e.message);$('#gl').style.background='radial-gradient(circle at 70% 40%,#14504f,#060807 60%)'}};
-if(self.THREE)Promise.race([document.fonts?.load('800 92px Archivo'),new Promise(r=>setTimeout(r,1500))]).then(boot,boot);else $('#gl').style.background='radial-gradient(circle at 70% 40%,#14504f,#060807 60%)';
 }</script></body></html>
