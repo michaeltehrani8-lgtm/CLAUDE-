@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nereid fish market</title>
-<meta name="claude:search" content="Online fish store demo for a made-up shop called Nereid. Shoppers pick wild fish and shrimp, choose a portion and add it to a working cart; checkout is not connected. Black cinematic screens with live 3D swimming fish, glitch effects that react to scrolling, a dock-to-door counter and a pale shop grid. A seafood ecommerce landing page.">
+<title>Real2Meal</title>
+<meta name="claude:search" content="Online seafood store for Real2Meal. Shoppers pick wild-caught fish and shrimp, choose a portion, add to a cart and continue to the Shopify checkout, once or as a monthly subscription. Black cinematic screens with live 3D swimming fish, glitch effects that react to scrolling and a pale shop grid with product photos. A fish market ecommerce landing page.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=JetBrains+Mono:wght@400&family=Marcellus&display=swap">
 <style>
-:root{--k:#060807;--bone:#ecebe4;--dim:#8d9490;--line:#29302d;--teal:#7fd0c4;--red:#d63a20;--g:max(6vw,20px)}
+:root{--k:#060807;--bone:#ecebe4;--dim:#8d9490;--line:#29302d;--teal:#7fd0c4;--red:#c4461a;--g:max(6vw,20px)}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--k);scroll-padding-top:80px}
 body{margin:0;color:var(--bone);color-scheme:dark;font:17px/1.5 Archivo,Helvetica,Arial,sans-serif;overflow-x:clip}
@@ -15,7 +15,7 @@ a:focus-visible,button:focus-visible,.reel:focus-visible{outline:2px solid var(-
 .mono{font:14px/1.6 "JetBrains Mono",Menlo,monospace}
 .brand{font-family:Marcellus,Georgia,serif;letter-spacing:.14em;text-decoration:none}
 
-header{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:12px var(--g);background:linear-gradient(#060807e6,#06080700);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:12px var(--g);background:var(--k);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 header.off{transform:translateY(-100%)}
 header .brand{font-size:26px;line-height:44px}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-width:44px;min-height:44px}
@@ -63,15 +63,21 @@ figcaption{padding-top:12px;max-width:25em}
 footer{position:relative;padding:62vh var(--g) 34px;background:linear-gradient(#06080700 45%,#060807d9 72%)}
 .links{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;border-top:1px solid #59625e;padding-top:14px}
 .links a{line-height:44px;text-underline-offset:7px;text-decoration-color:#6d7672}.links a:hover{color:var(--teal)}
-footer .brand{display:block;font-size:min(22vw,330px);line-height:1;letter-spacing:.02em;margin:34px 0 14px -.04em;white-space:nowrap}
+footer .brand{display:block;font-size:min(14.6vw,222px);line-height:1;letter-spacing:.02em;margin:34px 0 14px -.04em;white-space:nowrap}
 footer small{font-size:14px;color:#aab0ac}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#top,#scan,#flight,#school{height:100vh}}
 
-.btn{display:inline-block;background:var(--red);color:#fff;font-weight:600;text-decoration:none;padding:0 24px;line-height:50px;min-height:50px;transition:background .2s}.btn:hover{background:#b52c15}
+.btn{display:inline-block;background:var(--red);color:#fff;font-weight:600;text-decoration:none;padding:0 24px;line-height:50px;min-height:50px;transition:background .2s}.btn:hover{background:#a33610}
 #top .btn{align-self:flex-start;margin-top:26px}
 .tools{display:flex;gap:14px;align-items:center}#bag{font-weight:500;padding:0 8px}
 #grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 14px;padding-inline:var(--g)}
-article{display:flex;flex-direction:column}article canvas{display:block;width:100%;background:#060807}
+article{display:flex;flex-direction:column}.pic{position:relative;overflow:hidden;background:#fff}.pic img,figure img{display:block;width:100%;height:auto}.pic img{aspect-ratio:1;object-fit:cover}
+article canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#060807;opacity:0}
+@media(hover:hover){.pic:hover canvas{opacity:1;animation:tear .5s steps(1)}}
+article:first-child .pic{display:grid;grid-template-columns:3fr 2fr;background:#060807}article:first-child canvas{position:static;opacity:1;animation:none!important;order:-1}article:first-child .pic img{height:100%}
+@media(max-width:560px){article:first-child .pic{grid-template-columns:1fr}article:first-child canvas{height:auto}}
+#shop .cuts .out{text-decoration:line-through;color:#6b716d}#shop .cuts .out[aria-pressed=true]{color:#c5c9c3}.btn:disabled{background:#767c78;cursor:default}
+#hint{font-size:14px;color:#454c48;margin-bottom:14px}#pay{text-align:center}#pay[hidden]{display:none}#help a{color:inherit}
 article:first-child{grid-column:1/-1}
 article h3{margin:16px 0 4px;font-size:25px;line-height:1.15;letter-spacing:-.015em;font-weight:600}
 article p{color:#454c48;max-width:34em}
@@ -100,27 +106,27 @@ select{font:16px Archivo,Arial,sans-serif;min-height:44px;padding:0 10px;backgro
 #sum{display:flex;justify-content:space-between;font-size:25px;padding:8px 0 16px}#said{min-height:24px;padding-top:10px;color:#454c48}
 </style></head><body>
 <canvas id="gl" aria-hidden="true"></canvas>
-<header id="bar"><a class="brand" href="#top">NEREID</a><div class="tools"><button id="bag" aria-haspopup="dialog">Cart <span id="n">0</span></button><button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button></div></header>
-<nav id="nav"><a href="#shop">Shop the catch</a><a href="#story">Dock to door</a><a href="#fresh">What fresh looks like</a><a href="#help">Delivery and storage</a><a href="#contact">Contact</a></nav>
+<header id="bar"><a class="brand" href="#top">REAL2MEAL</a><div class="tools"><button id="bag" aria-haspopup="dialog">Cart <span id="n">0</span></button><button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button></div></header>
+<nav id="nav"><a href="#shop">Shop the catch</a><a href="#story">Dock to door</a><a href="#plate">On the plate</a><a href="#help">Delivery and storage</a><a href="#contact">Contact</a></nav>
 <main>
 <section class="shot" id="top"><div class="stick"><h1>Wild fish, straight from the dock to your door</h1><a class="btn" href="#shop">Shop the catch</a></div></section>
-<section class="shot" id="scan"><div class="stick right"><p class="mono">Mahi-mahi, line caught<br>Eastern Pacific</p></div></section>
-<section id="story"><div class="in-w"><span class="brand">NEREID</span><h2 class="word" data-t="FRESH">FRESH</h2>
-<ol><li>Fish loses its best days sitting in warehouses.</li><li>So ours never goes to one.</li><li>It is cut, sealed and iced where the boats land.</li><li>Then it travels cold, straight to your kitchen.</li><li>If it doesn’t arrive right, we replace it.</li></ol></div></section>
-<section class="shot" id="flight"><div class="stick right"><span class="brand">NEREID</span><p class="big"><span id="count">48</span> hours, dock to door</p></div></section>
+<section class="shot" id="scan"><div class="stick right"><p class="mono">Mahi-mahi, wild caught<br>Ecuador</p></div></section>
+<section id="story"><div class="in-w"><span class="brand">REAL2MEAL</span><h2 class="word" data-t="FRESH">FRESH</h2>
+<ol><li>Grocery store seafood let us down. Twice.</li><li>So we stopped gambling and went straight to the source.</li><li>Our own supplier, Oceanport Global, buys at the dock in Ecuador.</li><li>No regional warehouse. No days on a shelf.</li><li>If it doesn’t arrive right, we make it right.</li></ol></div></section>
+<section class="shot" id="flight"><div class="stick right"><span class="brand">REAL2MEAL</span><p class="big"><span id="count">100</span>% wild caught</p></div></section>
 <section id="shop"><div class="top"><h2>Today’s catch</h2></div><div id="grid"></div>
-<p class="note">Nereid is a made-up shop. Prices, origins and delivery times are sample content.</p>
-<div class="top second" id="fresh"><h2>What fresh looks like</h2><div><button id="prev" aria-label="Previous image">←</button><button id="next" aria-label="Next image">→</button></div></div>
-<div class="reel" id="reel" tabindex="0" role="region" aria-label="Signs of fresh fish"></div></section>
+<p class="note" id="deal">Subscribe monthly and save 15%. Buy two or more of the same pack and the multi-pack discount comes off at checkout.</p>
+<div class="top second" id="plate"><h2>On the plate</h2><div><button id="prev" aria-label="Previous image">←</button><button id="next" aria-label="Next image">→</button></div></div>
+<div class="reel" id="reel" tabindex="0" role="region" aria-label="Cooked dishes"></div></section>
 <section class="shot" id="school"><div class="stick"><h2>Caught wild, in open water</h2></div></section>
 <section id="help"><div class="in-w"><h2>Delivery and storage</h2>
-<details open><summary>How does it arrive?</summary><p>Vacuum sealed and packed on ice in an insulated box. Put it in the fridge as soon as you open it.</p></details>
+<details open><summary>How does it arrive?</summary><p>Vacuum sealed and shipped on ice. Put it in the fridge as soon as it reaches you.</p></details>
 <details><summary>How long does it keep?</summary><p>Cook it within two days, kept in the coldest part of the fridge at 40°F (4°C) or below. For later, freeze it the day it arrives.</p></details>
-<details><summary>How do I thaw it?</summary><p>Overnight in the fridge. Open the vacuum pack first, so the fish isn’t sealed without air while it thaws.</p></details>
-<details><summary>What if something is wrong?</summary><p>Send a photo the day it arrives and we will replace it or refund you.</p></details></div></section>
+<details><summary>How does the subscription work?</summary><p>Choose “Every month” in your cart to save 15%. You will see the plan and the full price on Real2Meal before you pay.</p></details>
+<details><summary>What if something is wrong?</summary><p>If it doesn’t arrive right, we make it right. <a href="https://www.real2meal.com/pages/contact">Contact us</a> and tell us what happened.</p></details></div></section>
 </main>
-<footer id="contact"><div class="links mono"><a href="#shop">Shop the catch</a><a href="#help">Delivery and storage</a><a href="mailto:hello@nereid.example">hello@nereid.example</a></div><span class="brand">NEREID</span><small>Sample shop, 2026</small></footer>
-<dialog id="cart" aria-labelledby="ct"><div><h2 id="ct">Your cart</h2><button id="shut" aria-label="Close cart">✕</button></div><div id="items"></div><label for="freq">Deliver<select id="freq"><option value="0">Just once</option><option value="2">Every 2 weeks</option><option value="4">Every 4 weeks</option></select></label><div id="sum"><span>Subtotal</span><span id="total"></span></div><button class="btn" id="pay">Check out</button><p id="said" role="status"></p></dialog>
+<footer id="contact"><div class="links mono"><a href="#shop">Shop the catch</a><a href="#help">Delivery and storage</a><a href="https://www.real2meal.com/pages/contact">Contact us</a><a href="https://www.real2meal.com/policies/privacy-policy">Privacy policy</a></div><span class="brand">REAL2MEAL</span><small>© 2026 Real2Meal</small></footer>
+<dialog id="cart" aria-labelledby="ct"><div><h2 id="ct">Your cart</h2><button id="shut" aria-label="Close cart">✕</button></div><div id="items"></div><label for="freq">Deliver<select id="freq"><option value="once">Just once</option><option value="month">Every month, save 15%</option></select></label><div id="sum"><span>Subtotal</span><span id="total"></span></div><p id="hint">Shipping, taxes and multi-pack discounts are worked out at checkout.</p><a class="btn" id="pay" href="https://www.real2meal.com/cart">Check out</a><p id="said" role="status"></p></dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>{
@@ -129,32 +135,41 @@ const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t;
 
 /* ---------- page motion ---------- */
 const bar=$('#bar'),nav=$('#nav'),menu=$('#menu'),reel=$('#reel'),count=$('#count'),lis=all('li');
-const pics=['A clear, bright eye that sits proud of the head.','Skin that shines and holds its color.','A firm body that springs back when pressed.','Stiff, whole fins and a clean tail.'];
-reel.innerHTML=pics.map(p=>`<figure><canvas width="640" height="800" aria-hidden="true"></canvas><figcaption>${p}</figcaption></figure>`).join('');
+const pics=[['mahi','Mahi-mahi'],['tuna','Yellowfin tuna, seared rare'],['snapper','Red snapper, pan-seared'],['shrimp','White shrimp, grilled with garlic butter'],['sword','Swordfish, grilled'],['corvina','Corvina, pan-seared'],['wahoo','Wahoo, grilled']];
+reel.innerHTML=pics.map(p=>`<figure><img src="img/${p[0]}-dish.jpg" width="760" height="950" loading="lazy" alt="${p[1]}, with rice and vegetables"><figcaption>${p[1]}</figcaption></figure>`).join('');
 
-/* ---------- shop: edit products and prices (in cents) here ---------- */
+/* ---------- shop: portions are [label, Shopify variant id, cents, in stock, photo].
+   Prices and stock refresh from the store on load where the browser allows it; Shopify always has the final say at checkout. ---------- */
+const STORE='https://www.real2meal.com',PLAN=694254010663,OFF=.15;
 const goods=[
- {id:'mahi',name:'Mahi-mahi',text:'Firm, sweet and mild, with big flakes. The one to start with, on the grill or in tacos.',cuts:[['6 oz',1300],['12 oz',2400],['24 oz',4500]]},
- {id:'tuna',name:'Yellowfin tuna',text:'Deep red loin. Sear it hard and leave the middle rare.',cuts:[['6 oz',1500],['12 oz',2800],['24 oz',5200]]},
- {id:'snapper',name:'Red snapper',text:'Delicate white fillets, skin on for a crisp finish.',cuts:[['8 oz',2200],['16 oz',4200]]},
- {id:'sword',name:'Swordfish',text:'Thick, meaty steaks that stand up to a hot grill.',cuts:[['8 oz',2000],['16 oz',3800]]},
- {id:'wahoo',name:'Wahoo',text:'Lean and clean tasting. Best cooked fast.',cuts:[['8 oz',1400],['16 oz',2600]]},
- {id:'corvina',name:'Corvina',text:'Tender, mild and the classic choice for ceviche.',cuts:[['10 oz',1600],['24 oz',3600]]},
- {id:'shrimp',name:'White shrimp',text:'Large, 16 to 20 a pound. Shell on, for flavor.',cuts:[['1 lb',2800],['2 lb',5200]]}];
-const usd=c=>'$'+(c/100).toFixed(2),pick={},find=k=>{const[i,j]=k.split(':'),g=goods.find(g=>g.id===i);return g&&g.cuts[j]&&{g,cut:g.cuts[j]}};
-$('#grid').innerHTML=goods.map((g,i)=>`<article data-id="${g.id}"><canvas width="${i?800:1600}" height="${i?500:640}" role="img" aria-label="${g.name}"></canvas><h3>${g.name}</h3><p>${g.text}</p><div class="cuts" role="group" aria-label="${g.name} portion">${g.cuts.map((c,j)=>`<button data-j="${j}" aria-pressed="${!j}">${c[0]}</button>`).join('')}</div><div class="buy"><b>${usd(g.cuts[0][1])}</b><button class="btn" data-add aria-label="Add ${g.name} to cart">Add to cart</button></div></article>`).join('');
-let cart={},freq='0';try{const o=JSON.parse(localStorage.getItem('nereid-cart')||'{}');for(const k in o.cart||{})if(find(k)&&o.cart[k]>0)cart[k]=Math.min(99,o.cart[k]|0);if(['0','2','4'].includes(o.freq))freq=o.freq}catch{}
+ {id:'mahi',name:'Mahi-mahi',text:'Center cut, skinless and boneless. Firm, flaky and mild, with a little sweetness.',cuts:[['6 oz',52528707600679,1299,1,'mahi-6'],['10 oz',52528707633447,1999,1,'mahi-10'],['12 oz',52528707666215,2499,1,'mahi-12'],['24 oz family',52528707698983,6999,1,'mahi-24']]},
+ {id:'tuna',name:'Yellowfin tuna',text:'Sushi grade and never frozen. Ruby red and meaty, ideal seared.',cuts:[['6 oz',52176100491559,1499,1,'tuna-6'],['10 oz',52176100524327,1999,1,'tuna-10'],['12 oz',52176100557095,2499,1,'tuna-dish'],['24 oz family',52176100589863,6999,1,'tuna-24']]},
+ {id:'snapper',name:'Red snapper',text:'Skin on, with delicate, sweet white flesh that sears to a crisp.',cuts:[['8 oz',52568044765479,2299,1,'snapper-8'],['16 oz',52568044798247,4499,1,'snapper-16'],['32 oz family',52568044831015,7799,1,'snapper-32']]},
+ {id:'sword',name:'Swordfish',text:'Thick-cut steaks. Dense and meaty, made for the grill.',cuts:[['8 oz',52545138721063,2199,1,'sword-8'],['16 oz',52545138753831,3999,1,'sword-16'],['32 oz family',52545138786599,6999,1,'sword-32']]},
+ {id:'wahoo',name:'Wahoo',text:'Firm steaks with large flakes. Milder than mackerel, great grilled.',cuts:[['8 oz',52568042045735,1299,1,'wahoo-8'],['16 oz',52568042078503,2299,0,'wahoo-16'],['32 oz family',52568042111271,3799,0,'wahoo-32']]},
+ {id:'corvina',name:'Corvina',text:'Mild, delicately sweet and the classic choice for ceviche.',cuts:[['10 oz',52546509635879,1599,1,'corvina-10'],['24 oz family',52546509668647,3799,1,'corvina-24']]},
+ {id:'shrimp',name:'Wild white shrimp',text:'Large, 16/20 count. Peeled and deveined, tail on.',cuts:[['1 lb',52545236238631,2999,1,'shrimp-16']]}];
+const usd=c=>'$'+(c/100).toFixed(2),pick={},find=k=>{for(const g of goods)for(const cut of g.cuts)if(String(cut[1])===String(k))return{g,cut}};
+const card=g=>{const j=pick[g.id]??=Math.max(0,g.cuts.findIndex(c=>c[3])),c=g.cuts[j],a=$(`[data-id=${g.id}]`);a.querySelector('img').src=`img/${c[4]}.jpg`;a.querySelector('img').alt=`${g.name}, ${c[0]}`;a.querySelector('.buy b').textContent=usd(c[2]);const b=a.querySelector('[data-add]');b.disabled=!c[3];b.textContent=c[3]?'Add to cart':'Sold out';
+ a.querySelectorAll('.cuts button').forEach((o,i)=>{o.setAttribute('aria-pressed',i===j);o.classList.toggle('out',!g.cuts[i][3])})};
+$('#grid').innerHTML=goods.map((g,i)=>`<article data-id="${g.id}"><div class="pic"><img width="760" height="760" alt=""><canvas width="${i?640:1120}" height="${i?640:760}" aria-hidden="true"></canvas></div><h3>${g.name}</h3><p>${g.text}</p><div class="cuts" role="group" aria-label="${g.name} portion">${g.cuts.map((c,j)=>`<button data-j="${j}">${c[0]}</button>`).join('')}</div><div class="buy"><b></b><button class="btn" data-add aria-describedby="deal"></button></div></article>`).join('');goods.forEach(card);
+let cart={},freq='once';try{const o=JSON.parse(localStorage.getItem('r2m-cart')||'{}');for(const k in o.cart||{}){const n=Math.min(99,o.cart[k]|0);if(find(k)&&n>0)cart[k]=n}if(o.freq==='month')freq='month'}catch{}
 $('#freq').value=freq;
-function show(){const ks=Object.keys(cart);$('#n').textContent=ks.reduce((a,k)=>a+cart[k],0);$('#total').textContent=usd(ks.reduce((a,k)=>a+cart[k]*find(k).cut[1],0));$('#pay').disabled=!ks.length;$('#pay').style.opacity=ks.length?1:.45;
- $('#items').innerHTML=ks.map(k=>{const{g,cut}=find(k);return`<div><b>${g.name}</b><span>${usd(cut[1]*cart[k])}</span><span>${cut[0]}</span><span class="q"><button data-k="${k}" data-d="-1" aria-label="One less ${g.name}, ${cut[0]}">−</button><span>${cart[k]}</span><button data-k="${k}" data-d="1" aria-label="One more ${g.name}, ${cut[0]}">+</button></span></div>`}).join('')||'<p>Nothing here yet. Pick a fish and a portion to start.</p>';
- try{localStorage.setItem('nereid-cart',JSON.stringify({cart,freq}))}catch{}}
-const change=(k,d)=>{cart[k]=Math.min(99,(cart[k]||0)+d);if(cart[k]<1)delete cart[k];$('#said').textContent='';show()};
-$('#grid').onclick=e=>{const b=e.target.closest('button'),a=e.target.closest('article');if(!b)return;const id=a.dataset.id;
- if(b.dataset.j){pick[id]=b.dataset.j;for(const o of a.querySelectorAll('.cuts button'))o.setAttribute('aria-pressed',o===b);a.querySelector('.buy b').textContent=usd(find(id+':'+b.dataset.j).cut[1])}
- else{change(id+':'+(pick[id]||0),1);$('#cart').showModal()}};
-$('#items').onclick=e=>{const b=e.target.closest('button');if(b){const{k,d}=b.dataset;change(k,+d);($(`#items [data-k="${k}"][data-d="${d}"]`)||$('#shut')).focus()}};
-$('#bag').onclick=()=>{toggle(false);$('#cart').showModal()};$('#shut').onclick=()=>$('#cart').close();$('#cart').onclick=e=>e.target.id==='cart'&&e.offsetX<0&&$('#cart').close();
-$('#freq').onchange=e=>{freq=e.target.value;show()};$('#pay').onclick=()=>$('#said').textContent='This is a demo, so checkout isn’t connected yet. No order was placed.';show();
+const each=c=>freq==='month'?Math.round(c[2]*(1-OFF)):c[2];
+// one-time: a Shopify cart link, straight to checkout. Monthly: start a clean cart, add each item with its plan, then show the cart.
+function link(ks){if(!ks.length)return STORE+'/cart';if(freq==='once')return STORE+'/cart/'+ks.map(k=>k+':'+cart[k]).join(',');
+ return STORE+'/cart/clear?return_to='+encodeURIComponent('/cart/add?'+ks.map((k,i)=>`items[${i}][id]=${k}&items[${i}][quantity]=${cart[k]}&items[${i}][selling_plan]=${PLAN}`).join('&')+'&return_to=/cart')}
+function show(){const all=Object.keys(cart),ks=all.filter(k=>find(k).cut[3]);$('#n').textContent=all.reduce((a,k)=>a+cart[k],0);$('#total').textContent=usd(ks.reduce((a,k)=>a+cart[k]*each(find(k).cut),0));
+ const pay=$('#pay');pay.hidden=!ks.length;pay.href=link(ks);pay.textContent=freq==='month'?'Continue to subscribe':'Check out';
+ $('#items').innerHTML=all.map(k=>{const{g,cut}=find(k);return`<div><b>${g.name}</b><span>${cut[3]?usd(each(cut)*cart[k]):'Sold out'}</span><span>${cut[0]}</span><span class="q"><button data-k="${k}" data-d="-1" aria-label="One less ${g.name}, ${cut[0]}">−</button><span>${cart[k]}</span><button data-k="${k}" data-d="1" aria-label="One more ${g.name}, ${cut[0]}">+</button></span></div>`}).join('')||'<p>Nothing here yet. Pick a fish and a portion to start.</p>';
+ try{localStorage.setItem('r2m-cart',JSON.stringify({cart,freq}))}catch{}}
+const change=(k,d)=>{cart[k]=Math.min(99,(cart[k]||0)+d);if(cart[k]<1)delete cart[k];show()};
+$('#grid').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=goods.find(g=>g.id===b.closest('article').dataset.id);
+ if(b.dataset.j){pick[g.id]=+b.dataset.j;card(g)}else{change(g.cuts[pick[g.id]][1],1);$('#said').textContent=g.name+' added.';$('#cart').showModal()}};
+$('#items').onclick=e=>{const b=e.target.closest('button');if(b){const{k,d}=b.dataset;$('#said').textContent='';change(k,+d);($(`#items [data-k="${k}"][data-d="${d}"]`)||$('#shut')).focus()}};
+$('#bag').onclick=()=>{toggle(false);$('#said').textContent='';$('#cart').showModal()};$('#shut').onclick=()=>$('#cart').close();$('#cart').onclick=e=>e.target.id==='cart'&&e.offsetX<0&&$('#cart').close();
+$('#freq').onchange=e=>{freq=e.target.value;show()};show();
+fetch(STORE+'/products.json?limit=250').then(r=>r.ok?r.json():null).then(d=>{if(!d)return;const live={};for(const p of d.products)for(const v of p.variants)live[v.id]=v;for(const g of goods){for(const c of g.cuts){const v=live[c[1]],n=v&&Math.round(v.price*100);if(v&&n>0)c[2]=n;c[3]=v&&v.available?1:0}card(g)}show()}).catch(()=>{});
 
 const toggle=on=>{nav.classList.toggle('on',on);menu.setAttribute('aria-expanded',on);document.body.style.overflow=on?'hidden':''};
 menu.onclick=()=>toggle(!nav.classList.contains('on'));
@@ -171,7 +186,7 @@ function onScroll(){
   if(Math.abs(y-last)>6||y<40){bar.classList.toggle('off',y>last&&y>80&&!nav.classList.contains('on'));last=y}
   for(const l of lis)l.classList.toggle('lit',still||l.getBoundingClientRect().top<h*.72);
   if(!still){
-    const f=$('#flight').getBoundingClientRect(),p=clamp((h*.6-f.top)/(f.height-h*.7));count.textContent=Math.round(48*(1-(1-p)**2));
+    const f=$('#flight').getBoundingClientRect(),p=clamp((h*.6-f.top)/(h*.9));count.textContent=Math.round(100*(1-(1-p)**2));
     const r=reel.getBoundingClientRect();if(!held)reel.scrollLeft=clamp((h*.75-r.top)/(h*.9))*(reel.scrollWidth-reel.clientWidth);
   }
 }
@@ -298,8 +313,8 @@ function size(w,h,d){R.setPixelRatio(d);R.setSize(w,h,false);rt.setSize(w*d|0,h*
 function shoot(cv2,s,t){const w=cv2.width,h=cv2.height;size(w,h,1);apply({...s,g:0},1.3,t);cam.aspect=w/h;cam.updateProjectionMatrix();draw();cv2.getContext('2d').drawImage(cv,0,0,w,h)}
 function stills(){snow.visible=false;
  const far={mahi:7.6,tuna:9.6,snapper:9.4,sword:12.4,wahoo:9,corvina:9,shrimp:10.6},mid={sword:.7,shrimp:.55,snapper:-.4,corvina:-.35,wahoo:-.3,tuna:-.35,mahi:-.4};
- all('article').forEach((a,i)=>{const id=a.dataset.id,m=mid[id];shoot(a.firstChild,K([m+far[id]*.16,far[id]*.09,far[id]],[m,id==='shrimp'?-.1:.05,0],{who:id,e:1.05}),.6)});
- [K([4,.5,3.2],[2.25,.12,0],{who:'snapper'}),K([.6,1,4.6],[.3,.25,0],{who:'mahi'}),K([4.6,1.3,7.4],[.3,0,0],{who:'tuna',mono:1}),K([-5.6,.9,5],[-2.9,0,0],{who:'tuna'})].forEach((s,i)=>shoot(reel.children[i].firstChild,s,.6));snow.visible=true}
+ all('article').forEach((a,i)=>{const id=a.dataset.id,m=mid[id];const z=far[id]*(i?1.45:1.36);shoot(a.querySelector('canvas'),K([m+z*.16,z*.09,z],[m,id==='shrimp'?-.1:.05,0],{who:id,e:1.05}),.6)});
+ snow.visible=true}
 function fit(){size(innerWidth,innerHeight,Math.min(devicePixelRatio,1.5));
  marks=shots.map(([q,f,s])=>{const b=$(q).getBoundingClientRect(),y=b.top+scrollY;return[q==='#contact'?document.documentElement.scrollHeight-innerHeight:y+f*(b.height-innerHeight),s]})}
 stills();fit();let W=innerWidth;addEventListener('resize',()=>{fit();W=innerWidth});
